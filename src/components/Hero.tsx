@@ -23,6 +23,8 @@ const savingsPct = (p: HeroPlan, base: HeroPlan) => {
   return Math.round((1 - per / basePer) * 100);
 };
 
+const feat0 = (p: HeroPlan[]) => p[3] ?? p[p.length - 1];
+
 const Radio = ({ checked, onLight }: { checked: boolean; onLight?: boolean }) => (
   <div
     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition ${
@@ -51,7 +53,7 @@ const Hero = (_props: HeroProps) => {
   const [activeSlug, setActiveSlug] = useState<string>('');
   const [showAll, setShowAll] = useState(false);
   const [allQuery, setAllQuery] = useState('');
-  const [selectedIdx, setSelectedIdx] = useState(3);
+  const [selectedIdx, setSelectedIdx] = useState(-1);
 
   useEffect(() => {
     const openAll = () => setShowAll(true);
@@ -60,7 +62,7 @@ const Hero = (_props: HeroProps) => {
   }, []);
 
   useEffect(() => {
-    setSelectedIdx(3);
+    setSelectedIdx(-1);
   }, [activeSlug]);
 
   const tariffUrl = `https://app.silk-esim.srsignal.com/app?lang=${lang}&utm_source=tanya_landing&utm_medium=referral&utm_content=tariff`;
@@ -267,7 +269,7 @@ const Hero = (_props: HeroProps) => {
 
             {(() => {
               const top = active.plans[0];
-              const short = active.plans[2];
+              const short = active.plans.length > 3 ? active.plans[2] : active.plans[1];
               const feat = active.plans[3] ?? active.plans[active.plans.length - 1];
               const base = active.plans[0];
               const row = (p: typeof top, badge: string | null, medium: boolean) => {
@@ -330,7 +332,7 @@ const Hero = (_props: HeroProps) => {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2.5">
-                        <Radio checked={selectedIdx === active.plans.indexOf(feat)} onLight />
+                        <Radio checked={selectedIdx === active.plans.indexOf(feat) || selectedIdx === -1} onLight />
                         <span className="text-[13px] font-bold uppercase tracking-wider text-secondary-foreground/90">
                           {t('heroSearch.maxTier')}
                         </span>
@@ -395,7 +397,7 @@ const Hero = (_props: HeroProps) => {
               onClick={() => (window.location.href = tariffUrl)}
               className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-secondary to-primary text-[15px] font-bold text-secondary-foreground shadow-elegant transition active:scale-[0.99]"
             >
-              {t('heroSearch.buyFor')} {(active.plans[selectedIdx] ?? active.plans[3] ?? active.plans[0]).price}
+              {t('heroSearch.buyFor')} {(active.plans[selectedIdx] ?? feat0(active.plans)).price}
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>

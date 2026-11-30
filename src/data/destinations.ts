@@ -7,19 +7,17 @@ export type Destination = {
   plans: Plan[];
 };
 
-const basePlans: Plan[] = [
-  { data: '1 GB', days: 7, price: '€4' },
-  { data: '5 GB', days: 14, price: '€7', badge: 'popular' },
-  { data: '10 GB', days: 14, price: '€9' },
-  { data: '20 GB', days: 30, price: '€13', badge: 'best' },
-  { data: '30 GB', days: 30, price: '€17' },
-];
+import { plansFor } from './heroCountries';
 
-const standardPlans = basePlans;
-const asiaPlans = basePlans;
-const usaPlans = basePlans;
+const forCountry = (en: string): Plan[] => {
+  const list: Plan[] = plansFor(en);
+  return list.map((p, i) => ({ ...p, badge: list.length > 1 && i === list.length - 1 ? 'best' : i === 1 ? 'popular' : undefined }));
+};
+const standardPlans: Plan[] = [];
+const asiaPlans = standardPlans;
+const usaPlans = standardPlans;
 
-export const destinations: Destination[] = [
+const rawDestinations: Destination[] = [
   { slug: 'italy',     name: { en: 'Italy',     ru: 'Италия' },     region: 'Europe',      flag: '🇮🇹', plans: standardPlans },
   { slug: 'spain',     name: { en: 'Spain',     ru: 'Испания' },    region: 'Europe',      flag: '🇪🇸', plans: standardPlans },
   { slug: 'france',    name: { en: 'France',    ru: 'Франция' },    region: 'Europe',      flag: '🇫🇷', plans: standardPlans },
@@ -34,7 +32,6 @@ export const destinations: Destination[] = [
   { slug: 'indonesia', name: { en: 'Indonesia', ru: 'Индонезия' },  region: 'Asia',        flag: '🇮🇩', plans: asiaPlans },
   { slug: 'south-korea', name: { en: 'South Korea', ru: 'Южная Корея' }, region: 'Asia', flag: '🇰🇷', plans: asiaPlans },
   { slug: 'singapore', name: { en: 'Singapore', ru: 'Сингапур' },   region: 'Asia',        flag: '🇸🇬', plans: asiaPlans },
-  { slug: 'uae',       name: { en: 'UAE',       ru: 'ОАЭ' },        region: 'Middle East', flag: '🇦🇪', plans: standardPlans },
   { slug: 'usa',       name: { en: 'United States', ru: 'США' },    region: 'Americas',    flag: '🇺🇸', plans: usaPlans },
   { slug: 'canada',    name: { en: 'Canada',    ru: 'Канада' },     region: 'Americas',    flag: '🇨🇦', plans: usaPlans },
   { slug: 'mexico',    name: { en: 'Mexico',    ru: 'Мексика' },    region: 'Americas',    flag: '🇲🇽', plans: standardPlans },
@@ -43,5 +40,7 @@ export const destinations: Destination[] = [
   { slug: 'morocco',   name: { en: 'Morocco',   ru: 'Марокко' },    region: 'Africa',      flag: '🇲🇦', plans: standardPlans },
   { slug: 'australia', name: { en: 'Australia', ru: 'Австралия' },  region: 'Oceania',     flag: '🇦🇺', plans: usaPlans },
 ];
+
+export const destinations = rawDestinations.map((d) => ({ ...d, plans: forCountry(d.name.en) })).filter((d) => d.plans.length);
 
 export const popularSlugs = ['italy', 'japan', 'usa', 'thailand', 'spain', 'turkey'];
