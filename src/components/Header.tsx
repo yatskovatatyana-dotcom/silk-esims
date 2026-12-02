@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Globe } from 'lucide-react';
+import LanguageMenu from './LanguageMenu';
 
 const Header = () => {
   const { t, i18n } = useTranslation();
@@ -49,23 +49,7 @@ const Header = () => {
         </nav>
 
         <div className="flex items-center gap-2 md:gap-3">
-          <label
-            className={`inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide transition-colors ${
-              scrolled ? 'text-foreground/70 hover:text-foreground' : 'text-white/80 hover:text-white'
-            }`}
-          >
-            <Globe className="w-4 h-4" />
-            <select
-              value={['en', 'ru', 'hy'].includes(i18n.language) ? i18n.language : 'en'}
-              onChange={(e) => i18n.changeLanguage(e.target.value)}
-              aria-label="Language"
-              className="cursor-pointer bg-transparent font-semibold uppercase outline-none [&>option]:text-foreground"
-            >
-              <option value="en">EN · English</option>
-              <option value="ru">RU · Русский</option>
-              <option value="hy">HY · Հայերեն</option>
-            </select>
-          </label>
+          <LanguageMenu scrolled={scrolled} />
           <a
             href={`https://app.silk-esim.srsignal.com/app?lang=${i18n.language === 'ru' ? 'ru' : 'en'}&utm_source=tanya_landing&utm_medium=referral&utm_content=login`}
             className={`hidden sm:inline-flex items-center h-10 md:h-11 px-4 md:px-5 rounded-full border font-semibold text-sm transition-colors ${

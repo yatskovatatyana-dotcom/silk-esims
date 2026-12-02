@@ -100,6 +100,7 @@ const resources = {
         signIn: 'Sign in',
         install: 'Install eSIM',
         buy: 'Buy eSIM',
+        language: 'Language',
       },
       heroNew: {
         line1: 'One eSIM',
@@ -376,6 +377,7 @@ const resources = {
         signIn: 'Войти',
         install: 'Установить eSIM',
         buy: 'Купить eSIM',
+        language: 'Язык',
       },
       heroNew: {
         line1: 'Одна eSIM',

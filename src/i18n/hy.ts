@@ -4,6 +4,7 @@ const hy = {
   navNew: {
     destinations: 'Ուղղություններ', howItWorks: 'Ինչպես է աշխատում', coverage: 'Ծածկույթ', about: 'Մեր մասին',
     support: 'Աջակցություն', signIn: 'Մուտք', install: 'Տեղադրել eSIM', buy: 'Գնել eSIM',
+    language: 'Լեզու',
   },
   heroNew: { line1: 'Մեկ eSIM', line2a: '', line2b: 'ամեն ուղևորության', subtitleA: 'Մատչելի ինտերնետ', subtitleB: '180+ երկրներում' },
   heroFeatures: {
