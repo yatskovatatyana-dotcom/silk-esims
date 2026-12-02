@@ -38,6 +38,27 @@ const rawHeroCountries: HeroCountry[] = [
   { slug: 'australia',   name: { en: 'Australia',   ru: 'Австралия' },    flag: '🇦🇺', plans: [] },
 ];
 
-export const heroCountries = rawHeroCountries.map((c) => ({ ...c, plans: plansFor(c.name.en) })).filter((c) => c.plans.length);
+// Every other country from the partner price list, so search finds all of them.
+const enNames = new Intl.DisplayNames(['en'], { type: 'region' });
+const ruNames = new Intl.DisplayNames(['ru'], { type: 'region' });
+const codeByEn: Record<string, string> = {};
+for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
+  const code = String.fromCharCode(a, b);
+  try { const n = enNames.of(code); if (n && n !== code) codeByEn[n] = code; } catch { /* skip */ }
+}
+codeByEn['Hong Kong'] = 'HK';
+codeByEn['Czechia'] ??= 'CZ';
+const known = new Set(rawHeroCountries.map((c) => c.name.en === 'USA' ? 'USA' : c.name.en));
+const extraCountries: HeroCountry[] = Object.keys(prices as Record<string, unknown>)
+  .filter((en) => !known.has(en) && codeByEn[en])
+  .sort((x, y) => x.localeCompare(y))
+  .map((en) => {
+    const code = codeByEn[en];
+    return { slug: code.toLowerCase(), name: { en, ru: code === 'HK' ? 'Гонконг' : ruNames.of(code) ?? en }, flag: '', plans: [] };
+  });
+
+export const heroCountries = [...rawHeroCountries, ...extraCountries]
+  .map((c) => ({ ...c, plans: plansFor(c.name.en) }))
+  .filter((c) => c.plans.length);
 
 export const heroChipSlugs = ['turkey', 'thailand', 'europe', 'usa', 'japan'];

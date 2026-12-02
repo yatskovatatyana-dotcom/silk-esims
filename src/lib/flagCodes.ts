@@ -28,4 +28,5 @@ export const flagCodes: Record<string, string> = {
   australia: 'AU',
 };
 
-export const getFlagCode = (slug: string) => flagCodes[slug];
+export const getFlagCode = (slug: string) =>
+  flagCodes[slug] ?? (/^[a-z]{2}$/.test(slug) ? slug.toUpperCase() : undefined);
