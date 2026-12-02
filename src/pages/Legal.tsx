@@ -7,6 +7,28 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 const Legal = () => {
   const { t, i18n } = useTranslation();
   const isRussian = i18n.resolvedLanguage?.startsWith("ru") ?? false;
+
+  const entitySection = (
+    <section>
+      <h2 className="text-2xl font-semibold text-foreground mb-4">{t('legal.entity')}</h2>
+      <p>{t('legal.entityIntro')}</p>
+      <dl className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+        {[
+          ["legal.entityNameLabel", "legal.entityName"],
+          ["legal.entityAddressLabel", "legal.entityAddress"],
+          ["legal.entityRegistrationLabel", "legal.entityRegistration"],
+          ["legal.entityCountryLabel", "legal.entityCountry"],
+        ].map(([label, value]) => (
+          <div key={label} className="bg-background p-4">
+            <dt className="text-xs uppercase tracking-wide text-muted-foreground">{t(label)}</dt>
+            <dd className="mt-1 text-foreground">{t(value)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-4 text-sm">{t('legal.entityNote')}</p>
+    </section>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-12 max-w-4xl">
@@ -105,6 +127,8 @@ const Legal = () => {
                 </ul>
               </section>
 
+              {entitySection}
+
               <div className="pt-8 border-t border-border text-sm">
                 <p>{t('legal.lastUpdated')}: {new Date().toLocaleDateString(isRussian ? "ru-RU" : "en-GB")}</p>
               </div>
@@ -183,6 +207,8 @@ const Legal = () => {
                   </li>
                 </ul>
               </section>
+
+              {entitySection}
 
               <div className="pt-8 border-t border-border text-sm">
                 <p>{t('legal.lastUpdated')}: {new Date().toLocaleDateString(isRussian ? "ru-RU" : "en-GB")}</p>
