@@ -50,14 +50,14 @@ const Header = () => {
 
         <div className="flex items-center gap-2 md:gap-3">
           <button
-            onClick={() => i18n.changeLanguage(i18n.language === 'ru' ? 'en' : 'ru')}
+            onClick={() => i18n.changeLanguage(i18n.language === 'en' ? 'ru' : i18n.language === 'ru' ? 'hy' : 'en')}
             className={`inline-flex items-center gap-1.5 text-sm font-semibold uppercase tracking-wide transition-colors ${
               scrolled ? 'text-foreground/70 hover:text-foreground' : 'text-white/80 hover:text-white'
             }`}
             aria-label="Toggle language"
           >
             <Globe className="w-4 h-4" />
-            {i18n.language === 'ru' ? 'EN' : 'RU'}
+            {i18n.language === 'en' ? 'RU' : i18n.language === 'ru' ? 'HY' : 'EN'}
           </button>
           <a
             href={`https://app.silk-esim.srsignal.com/app?lang=${i18n.language === 'ru' ? 'ru' : 'en'}&utm_source=tanya_landing&utm_medium=referral&utm_content=login`}

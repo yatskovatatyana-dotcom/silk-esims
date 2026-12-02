@@ -1,5 +1,6 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
+import hy from './hy';
 
 const resources = {
   en: {
@@ -556,9 +557,11 @@ const resources = {
   },
 };
 
+(resources as Record<string, unknown>).hy = { translation: hy };
+
 const stored = typeof window !== 'undefined' ? window.localStorage.getItem('silk-lang') : null;
-const browser = typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-const initialLang = stored === 'ru' || stored === 'en' ? stored : browser;
+const browser = typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('ru') ? 'ru' : navigator.language?.toLowerCase().startsWith('hy') ? 'hy' : 'en';
+const initialLang = stored === 'ru' || stored === 'en' || stored === 'hy' ? stored : browser;
 
 i18n.use(initReactI18next).init({
   resources,

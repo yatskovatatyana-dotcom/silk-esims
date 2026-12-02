@@ -23,6 +23,14 @@ const savingsPct = (p: HeroPlan, base: HeroPlan) => {
   return Math.round((1 - per / basePer) * 100);
 };
 
+// Approximate EUR→AMD rate for indicative dram prices; checkout stays in EUR.
+const EUR_TO_AMD = 445;
+const amdOf = (price: string) => {
+  if (!price.includes('€')) return '';
+  const v = Math.round((priceNumber(price) * EUR_TO_AMD) / 10) * 10;
+  return `≈ ${v.toLocaleString('ru-RU')} ֏`;
+};
+
 const feat0 = (p: HeroPlan[]) => p[3] ?? p[p.length - 1];
 
 const Radio = ({ checked, onLight }: { checked: boolean; onLight?: boolean }) => (
@@ -310,6 +318,7 @@ const Hero = (_props: HeroProps) => {
                       </div>
                       <div className={`shrink-0 font-extrabold text-foreground ${medium ? 'text-[18px]' : 'text-[15px]'}`}>
                         {p.price}
+                        <div className="text-[11px] font-semibold text-foreground/50 text-right">{amdOf(p.price)}</div>
                       </div>
                     </button>
                   </div>
@@ -354,6 +363,7 @@ const Hero = (_props: HeroProps) => {
                       </div>
                       <div className="whitespace-nowrap pb-1 text-[26px] font-extrabold leading-none tracking-tight">
                         {feat.price}
+                        <div className="mt-1 text-right text-[12px] font-semibold opacity-80">{amdOf(feat.price)}</div>
                       </div>
                     </div>
 
@@ -397,7 +407,7 @@ const Hero = (_props: HeroProps) => {
               onClick={() => (window.location.href = tariffUrl)}
               className="mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-secondary to-primary text-[15px] font-bold text-secondary-foreground shadow-elegant transition active:scale-[0.99]"
             >
-              {t('heroSearch.buyFor')} {(active.plans[selectedIdx] ?? feat0(active.plans)).price}
+              {t('heroSearch.buyFor')} {(active.plans[selectedIdx] ?? feat0(active.plans)).price} ({amdOf((active.plans[selectedIdx] ?? feat0(active.plans)).price)})
               <ChevronRight className="h-4 w-4" />
             </button>
           </div>
@@ -419,7 +429,7 @@ const Hero = (_props: HeroProps) => {
             <div className="md:hidden mx-auto h-1.5 w-10 rounded-full bg-foreground/15 mb-4" />
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-bold text-foreground">
-                {lang === 'ru' ? 'Все страны' : 'All destinations'}
+                {lang === 'ru' ? 'Все страны' : i18n.language === 'hy' ? 'Բոլոր ուղղությունները' : 'All destinations'}
               </h3>
               <button
                 onClick={() => setShowAll(false)}
@@ -468,7 +478,7 @@ const Hero = (_props: HeroProps) => {
                 })}
                 {allFiltered.length === 0 && (
                   <div className="col-span-full py-10 text-center text-foreground/60 text-sm">
-                    {lang === 'ru' ? 'Ничего не найдено' : 'No destinations found'}
+                    {lang === 'ru' ? 'Ничего не найдено' : i18n.language === 'hy' ? 'Ոչինչ չի գտնվել' : 'No destinations found'}
                   </div>
                 )}
               </div>
