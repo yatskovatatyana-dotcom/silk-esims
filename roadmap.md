@@ -14,3 +14,7 @@
 - [x] Keep Reset visible between price and margin and verify resetting both values
 - [x] Remove warning-based Publish blocking and verify individual and bulk publication
 - [x] Update design recommendations without country repetition, country-count, or currency-transition corrections; retain supplier durations
+
+## Armenian translations
+- [x] Translate both Legal documents and existing traveler reviews
+- [x] Verify Armenian Legal tabs, language selection, and reviews on desktop and mobile

@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, Globe } from "lucide-react";
+import LanguageMenu from "@/components/LanguageMenu";
+import { ArrowLeft } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const Legal = () => {
   const { t, i18n } = useTranslation();
   const isRussian = i18n.resolvedLanguage?.startsWith("ru") ?? false;
+  const dateLocale = i18n.language === 'hy' ? 'hy-AM' : isRussian ? 'ru-RU' : 'en-GB';
 
   const entitySection = (
     <section>
@@ -40,9 +41,7 @@ const Legal = () => {
 
         <div className="flex items-center justify-between gap-4 mb-8">
           <h1 className="text-4xl font-bold text-foreground">{t('footer.legal')}</h1>
-          <Button variant="outline" size="sm" onClick={() => i18n.changeLanguage(isRussian ? 'en' : 'ru')} aria-label={isRussian ? 'Switch to English' : 'Переключить на русский'}>
-            <Globe className="w-4 h-4" />{isRussian ? 'EN' : 'RU'}
-          </Button>
+          <LanguageMenu scrolled />
         </div>
 
         <Tabs defaultValue="privacy" className="w-full">
@@ -122,7 +121,7 @@ const Legal = () => {
                 <h2 className="text-2xl font-semibold text-foreground mb-4">{t('legal.privacyContact')}</h2>
                 <p>{t('legal.privacyContactIntro')}</p>
                 <ul className="list-none space-y-2">
-                  <li>Email: <a href="mailto:silk-esim@srsignal.com" className="text-primary hover:underline">silk-esim@srsignal.com</a></li>
+                  <li>{t('legal.email', { defaultValue: 'Email' })}: <a href="mailto:silk-esim@srsignal.com" className="text-primary hover:underline">silk-esim@srsignal.com</a></li>
                   <li>Telegram: <a href="https://t.me/Silk_eSIM_support_bot" className="text-primary hover:underline">@Silk_eSIM_support_bot</a></li>
                 </ul>
               </section>
@@ -130,7 +129,7 @@ const Legal = () => {
               {entitySection}
 
               <div className="pt-8 border-t border-border text-sm">
-                <p>{t('legal.lastUpdated')}: {new Date().toLocaleDateString(isRussian ? "ru-RU" : "en-GB")}</p>
+                <p>{t('legal.lastUpdated')}: {new Date().toLocaleDateString(dateLocale)}</p>
               </div>
             </div>
           </TabsContent>
@@ -200,7 +199,7 @@ const Legal = () => {
                 <p>{t('legal.termsContactIntro')}</p>
                 <ul className="list-none space-y-2">
                   <li>
-                    Email: <a href="mailto:silk-esim@srsignal.com" className="text-primary hover:underline">silk-esim@srsignal.com</a>
+                    {t('legal.email', { defaultValue: 'Email' })}: <a href="mailto:silk-esim@srsignal.com" className="text-primary hover:underline">silk-esim@srsignal.com</a>
                   </li>
                   <li>
                     Telegram: <a href="https://t.me/Silk_eSIM_support_bot" className="text-primary hover:underline">@Silk_eSIM_support_bot</a>
@@ -211,7 +210,7 @@ const Legal = () => {
               {entitySection}
 
               <div className="pt-8 border-t border-border text-sm">
-                <p>{t('legal.lastUpdated')}: {new Date().toLocaleDateString(isRussian ? "ru-RU" : "en-GB")}</p>
+                <p>{t('legal.lastUpdated')}: {new Date().toLocaleDateString(dateLocale)}</p>
               </div>
             </div>
           </TabsContent>
